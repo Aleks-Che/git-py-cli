@@ -1,0 +1,257 @@
+/* Layout and styling for git-py-cli (Textual CSS). */
+
+Screen {
+    layout: vertical;
+}
+
+HeaderBar {
+    dock: top;
+    height: 1;
+    background: $primary-background;
+    color: $text;
+    padding: 0 1;
+}
+
+ConflictBanner {
+    height: auto;
+    max-height: 5;
+    background: $error-darken-2;
+    color: $text;
+    padding: 0 1;
+    border-bottom: solid $error;
+}
+
+#conflict-banner-text {
+    width: 1fr;
+    padding: 1 1 0 0;
+}
+
+#conflict-abort-btn {
+    width: auto;
+}
+
+ConflictBanner.hidden {
+    display: none;
+}
+
+#workspace {
+    height: 1fr;
+    layout: horizontal;
+}
+
+ReferencesPanel {
+    width: 26;
+    min-width: 18;
+    max-width: 38;
+    border-right: solid $panel-lighten-1;
+    padding: 0 1;
+}
+
+ReferencesPanel.hidden {
+    display: none;
+}
+
+GraphPanel {
+    width: 1fr;
+    min-width: 30;
+    padding: 0 1;
+}
+
+#right-pane {
+    width: 38;
+    min-width: 26;
+    max-width: 52;
+    border-left: solid $panel-lighten-1;
+    padding: 0 1;
+}
+
+#right-pane.hidden {
+    display: none;
+}
+
+.panel-header {
+    height: 1;
+    text-style: bold;
+    color: $accent;
+    background: $surface;
+}
+
+.section-header {
+    height: 1;
+    text-style: bold;
+    color: $text-muted;
+    margin-top: 1;
+}
+
+#graph-search-bar {
+    height: 3;
+    layout: horizontal;
+    margin-bottom: 1;
+}
+
+#graph-search-bar.hidden {
+    display: none;
+}
+
+#graph-search-input {
+    width: 1fr;
+}
+
+#graph-search-status {
+    width: auto;
+    padding: 1 1 0 1;
+    color: $text-muted;
+}
+
+#graph-list {
+    height: 1fr;
+}
+
+#graph-footer-status {
+    height: 1;
+    color: $text-muted;
+}
+
+#unstaged-list, #staged-list {
+    height: 1fr;
+    min-height: 3;
+}
+
+#commit-form {
+    height: auto;
+    margin-top: 1;
+    border-top: solid $panel-lighten-1;
+    padding-top: 1;
+}
+
+#commit-description {
+    height: 4;
+    margin-top: 1;
+}
+
+#commit-actions {
+    height: 3;
+    margin-top: 1;
+    layout: horizontal;
+}
+
+#commit-detail-meta {
+    height: auto;
+    margin-bottom: 1;
+}
+
+#commit-detail-files {
+    height: 1fr;
+}
+
+/* Narrow terminal adjustments (80x24 compatibility) */
+Screen.narrow ReferencesPanel {
+    width: 22;
+}
+
+Screen.narrow #right-pane {
+    width: 30;
+}
+
+/* Modals */
+ModalScreen {
+    align: center middle;
+}
+
+.modal-box {
+    width: 68;
+    max-width: 92%;
+    max-height: 88%;
+    background: $surface;
+    border: thick $primary;
+    padding: 1 2;
+}
+
+.confirm-modal {
+    width: 56;
+}
+
+.action-menu-modal {
+    width: 54;
+}
+
+.help-modal {
+    width: 74;
+    height: 82%;
+}
+
+.help-scroll {
+    height: 1fr;
+    margin: 1 0;
+}
+
+.settings-modal, .repo-modal, .remote-modal, .history-modal, .ssh-key-modal {
+    width: 78;
+    height: auto;
+    max-height: 88%;
+}
+
+.modal-title {
+    text-style: bold;
+    color: $accent;
+    margin-bottom: 1;
+}
+
+.modal-subtitle {
+    color: $text-muted;
+    margin-bottom: 1;
+}
+
+.modal-body {
+    margin-bottom: 1;
+}
+
+.modal-error {
+    color: $error;
+    height: auto;
+    margin-top: 1;
+}
+
+.field-label {
+    margin-top: 1;
+    color: $text-muted;
+}
+
+.modal-buttons {
+    height: 3;
+    align-horizontal: right;
+    margin-top: 1;
+}
+
+.modal-buttons Button {
+    margin-left: 1;
+}
+
+.inline-row {
+    height: 3;
+    layout: horizontal;
+    margin-top: 1;
+}
+
+.inline-row Input {
+    width: 1fr;
+}
+
+.inline-row Button {
+    margin-left: 1;
+}
+
+#settings-scroll {
+    height: 1fr;
+    max-height: 28;
+}
+
+#history-list, #recent-repos-list, #remotes-list {
+    height: 12;
+    margin-bottom: 1;
+}
+
+#ssh-pubkey-preview {
+    height: 4;
+    margin-top: 1;
+}

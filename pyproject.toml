@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "git-py-cli"
+version = "0.1.0"
+description = "Interactive terminal (TUI) Git client in Python (Textual + Rich + pygit2)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "git-py-cli contributors" }]
+dependencies = [
+    "pygit2>=1.12",
+    "rich>=13.7",
+    "textual>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.3",
+]
+
+[project.scripts]
+git-py-cli = "git_py_cli.main:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = [
+    "git_py_cli",
+    "git_py_cli.core",
+    "git_py_cli.viewmodels",
+    "git_py_cli.tui",
+    "git_py_cli.tui.widgets",
+    "git_py_cli.tui.modals",
+    "git_py_cli.utils",
+]
+
+[tool.setuptools.package-data]
+"git_py_cli.tui" = ["*.tcss"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
